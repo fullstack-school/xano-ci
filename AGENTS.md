@@ -1,5 +1,17 @@
 # xano-ci
 
+The example code for the fullstack.school article "Test your Xano backend in GitHub Actions, with no account or
+secrets" (https://fullstack.school/xano-github-actions/).
+
+- `npm test` deploys the backend to the Xano Engine on this machine, then runs Xano's tests (`npm run xano:test`)
+  and the HTTP tests in `test/` (`npm run test:api`). Run it before you finish.
+- Every rule a request must pass (sign-in, ownership, validation) gets an HTTP test in `test/api.test.ts`. Xano's
+  workflow tests run endpoints without their `auth` gate, so they can't prove those.
+- The README is checked in CI against the fullstack.school README standard
+  (https://github.com/fullstack-school/example-kit). Code blocks marked `<!-- include: file#region -->` are copied
+  from `#region` markers in the source: change the source, then run
+  `npx --yes -p github:fullstack-school/example-kit check-readme --fix`.
+
 <!-- BEGIN:xanosdk-agent-rules -->
 <!-- xanosdk 1.0.34 — generated; edits inside this block are overwritten -->
 
