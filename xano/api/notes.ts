@@ -5,8 +5,9 @@ import { note } from "../tables/note.js";
 export const notesGroup = apiGroup({ name: "notes", canonical: "notes" });
 
 // #region notesOf
-// One user's notes, newest first. The list endpoint passes the caller's id, so a test can call this
-// with any id: Xano's own tests can't sign in as a user (see the README, "What the tests prove").
+// One user's notes, newest first. The list endpoint passes the
+// caller's id; a test can pass any id, since Xano's own tests
+// can't sign in as a user (README, "What the tests prove").
 export const notesOf = defineFunction({
   name: "notes/of_owner",
   input: { owner: input.int({ required: true }) },
@@ -50,7 +51,8 @@ export const getNote = query({
   input: { id: input.int({ required: true }) },
   stack: [
     s.db.get({ table: note, fieldValue: inp("id"), as: "note" }),
-    // 404 for a missing note and for someone else's alike, so an id never tells a stranger it exists.
+    // 404 for a missing note and for someone else's alike,
+    // so an id never tells a stranger that it exists.
     ...guard.owner("note", "owner"),
   ],
   response: ref("note"),
@@ -58,15 +60,34 @@ export const getNote = query({
 // #endregion
 
 // #region workflowTest
-// Runs inside Xano with `npm run xano:test`: two owners' notes, and the function returns one owner's.
+// Runs inside Xano with `npm run xano:test`: two owners' notes,
+// and the function returns one owner's.
 export const onlyOwnNotes = workflowTest({
   name: "notes/of_owner returns only that owner's notes",
   stack: [
-    s.db.add({ table: note, row: { title: c.text("mine"), owner: c.int(1) }, as: "a" }),
-    s.db.add({ table: note, row: { title: c.text("theirs"), owner: c.int(2) }, as: "b" }),
-    s.function.call({ fn: notesOf, input: { owner: c.int(1) }, as: "mine" }),
-    s.expect.to_equal({ expr: withFilters(ref("mine"), fl.count()), value: c.int(1) }),
-    s.expect.to_equal({ expr: ref("mine.0.title"), value: c.text("mine") }),
+    s.db.add({
+      table: note,
+      row: { title: c.text("mine"), owner: c.int(1) },
+      as: "a",
+    }),
+    s.db.add({
+      table: note,
+      row: { title: c.text("theirs"), owner: c.int(2) },
+      as: "b",
+    }),
+    s.function.call({
+      fn: notesOf,
+      input: { owner: c.int(1) },
+      as: "mine",
+    }),
+    s.expect.to_equal({
+      expr: withFilters(ref("mine"), fl.count()),
+      value: c.int(1),
+    }),
+    s.expect.to_equal({
+      expr: ref("mine.0.title"),
+      value: c.text("mine"),
+    }),
   ],
 });
 // #endregion

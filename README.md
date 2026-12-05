@@ -15,7 +15,7 @@ $ npm test
 …
 ✔ a request without a token is refused
 ✔ another user's notes never appear in your list
-✔ another user's note is a 404, the same as one that doesn't exist
+✔ someone else's note is a 404, like a missing one
 ✔ the owner can read their own note
 ✔ a note needs a title
 ℹ pass 5
@@ -49,8 +49,8 @@ In a project that `npx @xano/sdk init` created, add a `test:api` script that run
 
 <!-- include: .github/workflows/ci.yml#api -->
 ```yaml
-# The backend runs on the Xano Engine inside the runner: no Xano account, no secrets, no network calls
-# to Xano beyond downloading the engine version pinned in package.json.
+# The backend runs on the Xano Engine inside the runner:
+# no Xano account and no secrets.
 api:
   runs-on: ubuntu-latest
   steps:
@@ -66,7 +66,7 @@ api:
     - run: npm run xano:deploy
     # Xano's own unit and workflow tests, run inside the engine.
     - run: npm run xano:test
-    # The HTTP tests: sign-in, permissions, validation, as a client sees them.
+    # The HTTP tests: sign-in, permissions, validation.
     - run: npm run test:api
 ```
 
@@ -77,12 +77,16 @@ Write an HTTP test for every rule a request has to pass: who may read a row, who
 test("another user's notes never appear in your list", async () => {
   const res = await call("GET notes", { token: bob });
   assert.equal(res.status, 200);
-  assert.deepEqual(res.json.filter((n: { id: number }) => n.id === aliceNote), []);
+  const ids = res.json.map((n: { id: number }) => n.id);
+  assert.ok(!ids.includes(aliceNote));
 });
 
-test("another user's note is a 404, the same as one that doesn't exist", async () => {
-  assert.equal((await call("GET notes/{id}", { token: bob, id: aliceNote })).status, 404);
-  assert.equal((await call("GET notes/{id}", { token: bob, id: 999_999_999 })).status, 404);
+test("someone else's note is a 404, like a missing one", async () => {
+  const get = (id: number) => call("GET notes/{id}", { token: bob, id });
+  const theirs = await get(aliceNote);
+  const missing = await get(999_999);
+  assert.equal(theirs.status, 404);
+  assert.equal(missing.status, 404);
 });
 ```
 
@@ -109,7 +113,8 @@ export const getNote = query({
   input: { id: input.int({ required: true }) },
   stack: [
     s.db.get({ table: note, fieldValue: inp("id"), as: "note" }),
-    // 404 for a missing note and for someone else's alike, so an id never tells a stranger it exists.
+    // 404 for a missing note and for someone else's alike,
+    // so an id never tells a stranger that it exists.
     ...guard.owner("note", "owner"),
   ],
   response: ref("note"),

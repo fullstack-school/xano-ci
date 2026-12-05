@@ -5,8 +5,8 @@ on:
   pull_request:
 jobs:
   # #region api
-  # The backend runs on the Xano Engine inside the runner: no Xano account, no secrets, no network calls
-  # to Xano beyond downloading the engine version pinned in package.json.
+  # The backend runs on the Xano Engine inside the runner:
+  # no Xano account and no secrets.
   api:
     runs-on: ubuntu-latest
     steps:
@@ -22,7 +22,7 @@ jobs:
       - run: npm run xano:deploy
       # Xano's own unit and workflow tests, run inside the engine.
       - run: npm run xano:test
-      # The HTTP tests: sign-in, permissions, validation, as a client sees them.
+      # The HTTP tests: sign-in, permissions, validation.
       - run: npm run test:api
   # #endregion
 

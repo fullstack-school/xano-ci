@@ -50,12 +50,16 @@ test("a request without a token is refused", async () => {
 test("another user's notes never appear in your list", async () => {
   const res = await call("GET notes", { token: bob });
   assert.equal(res.status, 200);
-  assert.deepEqual(res.json.filter((n: { id: number }) => n.id === aliceNote), []);
+  const ids = res.json.map((n: { id: number }) => n.id);
+  assert.ok(!ids.includes(aliceNote));
 });
 
-test("another user's note is a 404, the same as one that doesn't exist", async () => {
-  assert.equal((await call("GET notes/{id}", { token: bob, id: aliceNote })).status, 404);
-  assert.equal((await call("GET notes/{id}", { token: bob, id: 999_999_999 })).status, 404);
+test("someone else's note is a 404, like a missing one", async () => {
+  const get = (id: number) => call("GET notes/{id}", { token: bob, id });
+  const theirs = await get(aliceNote);
+  const missing = await get(999_999);
+  assert.equal(theirs.status, 404);
+  assert.equal(missing.status, 404);
 });
 // #endregion
 
