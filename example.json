@@ -2,6 +2,13 @@
   "name": "xano-ci",
   "title": "Test your Xano backend in GitHub Actions, with no account or secrets",
   "article": "https://fullstack.school/xano-github-actions/",
-  "measured": { "on": "", "items": [] },
+  "measured": {
+    "on": "5 Dec 2026 · GitHub ubuntu-latest (Ubuntu 26.04) · Node 24.22.3 · Xano Engine v0.2.21 · @xano/sdk 1.0.34",
+    "items": [
+      { "value": "26 s", "label": "for the whole CI job: install, start the Xano Engine, deploy, run both test suites" },
+      { "value": "33 MB", "label": "the Linux engine download, with no Xano account or secret" },
+      { "value": "2 of 5", "label": "HTTP tests fail with the owner checks removed; Xano's own suite still passes" }
+    ]
+  },
   "tryInXano": false
 }
