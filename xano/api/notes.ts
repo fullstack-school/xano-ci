@@ -57,6 +57,7 @@ export const getNote = query({
 });
 // #endregion
 
+// #region workflowTest
 // Runs inside Xano with `npm run xano:test`: two owners' notes, and the function returns one owner's.
 export const onlyOwnNotes = workflowTest({
   name: "notes/of_owner returns only that owner's notes",
@@ -68,3 +69,4 @@ export const onlyOwnNotes = workflowTest({
     s.expect.to_equal({ expr: ref("mine.0.title"), value: c.text("mine") }),
   ],
 });
+// #endregion
