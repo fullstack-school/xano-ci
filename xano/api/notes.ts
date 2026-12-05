@@ -38,7 +38,13 @@ export const listNotes = query({
   verb: "GET",
   apiGroup: notesGroup,
   auth: userTable,
-  stack: [s.function.call({ fn: notesOf, input: { owner: auth("id") }, as: "rows" })],
+  stack: [
+    s.function.call({
+      fn: notesOf,
+      input: { owner: auth("id") },
+      as: "rows",
+    }),
+  ],
   response: ref("rows"),
 });
 
