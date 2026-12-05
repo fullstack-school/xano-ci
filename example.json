@@ -1,0 +1,7 @@
+{
+  "name": "xano-ci",
+  "title": "Test your Xano backend in GitHub Actions, with no account or secrets",
+  "article": "https://fullstack.school/xano-github-actions/",
+  "measured": { "on": "", "items": [] },
+  "tryInXano": false
+}

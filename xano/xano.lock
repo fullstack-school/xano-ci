@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "objects": {
+    "app:Authentication": {
+      "guid": "418bb3d99f5c721ab78c30d97d651e90",
+      "canonical": "authn",
+      "canonical_source": "code"
+    },
+    "app:notes": {
+      "guid": "e8b95b184b672943ea285544c737f9eb",
+      "canonical": "notes",
+      "canonical_source": "code"
+    },
+    "dbo:account": {
+      "guid": "f2f78af06c7c59b550823db5edae97bc"
+    },
+    "dbo:event_log": {
+      "guid": "e9148697952846994def7eb0a467d6cd"
+    },
+    "dbo:note": {
+      "guid": "eb934878c76367e89261b773ec5ca617"
+    },
+    "dbo:user": {
+      "guid": "efb558104909137dac95907814c26051"
+    },
+    "function:Getting Started Template/create_event_log": {
+      "guid": "19bb274c20b194d7fa03ca4bafb3ac4c"
+    },
+    "function:notes/of_owner": {
+      "guid": "715736bc424add906febe48a89a260f1"
+    },
+    "query:Authentication|GET|auth/me": {
+      "guid": "8e64176a70b122ffed0ce68ceed6b9ce"
+    },
+    "query:Authentication|POST|auth/login": {
+      "guid": "35b7bbd1552626fbc8b7b6c1115c70df"
+    },
+    "query:Authentication|POST|auth/signup": {
+      "guid": "ad508f9d25b77a54e415db5c45d0d8d0"
+    },
+    "query:notes|GET|notes": {
+      "guid": "e69fd3be002493dba6a7912638a841e0"
+    },
+    "query:notes|GET|notes/{id}": {
+      "guid": "abf95b1e78cfce45abac2de5634add53"
+    },
+    "query:notes|POST|notes": {
+      "guid": "ceaa87f68147ff17e6b585b69aa6df23"
+    },
+    "workflow_test:notes/of_owner returns only that owner's notes": {
+      "guid": "44a03369dda7d85aaa2ddb4f449bd3db"
+    }
+  }
+}
