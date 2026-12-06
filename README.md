@@ -26,7 +26,7 @@ $ npm test
 
 These are the measurements behind [Test your Xano backend in GitHub Actions, with no account or secrets](https://fullstack.school/xano-github-actions/), run on 5 December 2026:
 
-- The whole CI job takes 26 seconds on GitHub's `ubuntu-latest` runner: install, download the Xano Engine (33 MB), deploy, and run both test suites.
+- The whole CI job takes 24 seconds on GitHub's `ubuntu-latest` runner: install, download the Xano Engine (33 MB), deploy, and run both test suites.
 - Xano's own tests run inside the engine and can't sign in as a user, so they never see an endpoint's `auth` gate. With the owner checks taken out of the code, Xano's suite still passes 1 of 1, and the HTTP tests fail 2 of 5.
 - On an Apple M5 Max, a redeploy to the running engine takes about half a second, so a coding agent can deploy and test after every change.
 

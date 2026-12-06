@@ -6,7 +6,7 @@
     "on": "5 Dec 2026 \u00b7 GitHub ubuntu-latest (Ubuntu 26.04) \u00b7 Node 24.22.3 \u00b7 Xano Engine v0.2.21 \u00b7 @xano/sdk 1.0.34",
     "items": [
       {
-        "value": "26 s",
+        "value": "24 s",
         "label": "for the whole CI job: install, start the Xano Engine, deploy, run both test suites"
       },
       {
