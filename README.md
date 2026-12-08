@@ -1,6 +1,6 @@
 # xano-ci
 
-[![ci](https://github.com/fullstack-school/xano-ci/actions/workflows/ci.yml/badge.svg)](https://github.com/fullstack-school/xano-ci/actions/workflows/ci.yml) [![Node 24](https://img.shields.io/badge/node-24-2f6f4f)](https://nodejs.org) [![Article](https://img.shields.io/badge/article-fullstack.school-2f6f4f)](https://fullstack.school/xano-github-actions/) [![Try in Xano Studio](https://app.dev.xano.com/assets/badges/try-in-xano-studio-dark.svg)](https://app.dev.xano.com/try?repo=fullstack-school/xano-ci&ref=embed)
+[![ci](https://github.com/fullstack-school/xano-ci/actions/workflows/ci.yml/badge.svg)](https://github.com/fullstack-school/xano-ci/actions/workflows/ci.yml) [![Node 24](https://img.shields.io/badge/node-24-2f6f4f)](https://nodejs.org) [![Article](https://img.shields.io/badge/article-fullstack.school-2f6f4f)](https://fullstack.school/xano-github-actions/) [![Try in Xano Studio](https://app.xano.com/assets/badges/try-in-xano-studio-dark.svg)](https://app.xano.com/try?repo=fullstack-school/xano-ci&ref=embed)
 
 Runs a Xano backend inside GitHub Actions and tests it over HTTP, with no Xano account and no secrets.
 
